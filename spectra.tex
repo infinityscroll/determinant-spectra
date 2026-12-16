@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{173F60}
+\usepackage[pdftitle={Three determinant spectra of binary matrices},pdfauthor={},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\urlstyle{same}
+\newcommand{\ord}{\mathop{\rm ord}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\bb}[1]{\texttt{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three determinant spectra of binary matrices}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{15pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries Three determinant spectra of binary matrices\par}
+\medskip
+{\small Research preprint \enspace$\cdot$\enspace December 2026}
+\end{center}
+\begin{abstract}
+Which integers occur as determinants of square zero-one matrices?
+For orders 11, 13 and 14, a finite computation gives the first missing
+positive integers as $739$, $6739$ and $21278$, respectively.
+The complete lists have $811$, $7182$ and $22267$ positive entries.
+They attain earlier lower bounds. Each positive entry has a witness.
+For exclusion we enumerate row Gram matrices of sign matrices,
+using integral Schur complements and a symmetry test on ordered
+partitions. The residual candidates fail both an integer factorization
+test and a separate modular test. For the largest order a second
+enumeration, with different ordering and arithmetic, recovers the same
+$5912$ residual classes under permutation.
+\end{abstract}
+
+\section{The three spectra}
+
+For $n\ge 2$ put
+\[
+ S_n=\bigl\{2^{1-n}|\det H|:\ H\in\{-1,1\}^{n\times n}\bigr\}.
+\]
+Border an $(n-1)$-row square binary matrix $A$ by placing a row
+and column of ones around the top and left of $J-2A$, where $J$ is
+all ones. Subtracting the new row from every other row gives
+$\det H=(-2)^{n-1}\det A$. Conversely we can make the first row
+and column of any sign matrix positive by row and column flips.
+Thus $S_n$ is precisely the set of absolute binary determinants in
+order $n-1$. A row swap gives the opposite sign, and zero is immediate.
+
+\begin{theorem}\label{thm:main}
+For $n=12,14,15$ the set $S_n$ is the union of the integer intervals
+in Appendix~\ref{app}. In particular, if $t$ denotes the first
+missing positive magnitude, the spectra have the following parameters.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Binary order & $n$ & $t$ & $\max S_n$ & $|S_n|-1$ & Signed count\\
+\midrule
+11&12&739&1458&811&1623\\
+13&14&6739&9477&7182&14365\\
+14&15&21278&25515&22267&44535\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Brent, Orrick, Osborn and Zimmermann \cite[\S8]{booz}
+computed $S_{13}$ and pointed to conjectured lists of Orrick and
+Solomon for $n=12$ and $14\le n\le17$. Earlier work includes
+Orrick's determination of the maximum for $n=15$ and the spectrum
+through $n=11$ \cite{orrick}. \v Zivkovi\'c \cite[p.~27]{ziv}
+obtained $t\ge739$ at binary order 11. The first gaps and signed counts
+in the table occur as lower bounds in \cite{gaps,counts}.
+The point of Theorem~\ref{thm:main} is the exclusion of all further
+values. No comparison with every entry of the original conjectured
+lists is assumed.
+
+\section{Witnesses and the search region}\label{positive}
+For each represented $r>0$ the witness file for order $n$ supplies $n-1$ row masks for a binary matrix. Bit zero denotes the
+first column. The files contain $30\,260$ matrices in total. For example, \bb{positive15.txt} gives the witnesses for binary order 14.
+Elimination modulo $10^9+7$ suffices for a direct check since
+\[
+ |\det A|\ \le\ \left\lfloor n^{n/2}/2^{n-1}\right\rfloor
+ \ <\ 41000.
+\]
+Here we used Hadamard's inequality on the bordered matrix.
+A separate check uses fraction-free elimination on that matrix.
+The programs compare the resulting magnitudes with the listed
+numbers, test for duplicate magnitudes and compare against the
+appendix. The witnesses contain $1,\ldots,t-1$ for every row of
+the table. A heuristic search for witnesses can be incomplete.
+In fact an initial list for $n=14$ missed $6871$, which was recovered
+by factorization. The positive table enters the exclusion algorithm
+only after its final square test.
+
+Suppose that $H$ is invertible and $2^{1-n}|\det H|=r\ge t$. Then
+$G=HH\T$ is positive definite with diagonal $n$, off-diagonal
+entries of absolute value less than $n$, and
+\begin{equation}\label{eq:target}
+ \det G=4^{n-1}r^2 .
+\end{equation}
+Each row has a parity, given by the number of minus signs modulo two.
+Its inner product with another row is $n$ minus twice their Hamming
+distance. Thus within each parity class the residue of an off-diagonal
+entry is $n\bmod4$, and between classes it is $(n-2)\bmod4$.
+
+For even $n$, flipping a whole column interchanges the classes
+without altering $G$. Arrange the class of size $c\le n/2$ first
+and enumerate all such $c$, including zero. Row sign changes preserve
+the classes. For $n\equiv3\bmod4$ flip rows to have even parity,
+so every off-diagonal entry is $-1\bmod4$. Only row permutations
+will be used afterwards. The sets of residues permit matrices
+with no sign factor. We test for a factor after enumeration.
+
+\section{Why the symmetry test retains a representative}\label{sym}
+
+Label an admissible entry $v$ by
+\[
+ \lambda(v)=
+ \begin{cases}
+ |v|-\mathbf{1}_{v<0}&n\text{ even},\\
+ \lfloor |v|/2\rfloor&n\equiv3\bmod4.
+ \end{cases}
+\]
+In each case the label is injective on the admissible alphabet.
+The odd alphabet in increasing label order begins $-1,3,-5,7$.
+Read the strict upper triangle of labels row by row.
+Within each orbit under the allowed simultaneous row and column
+permutations and sign changes, take a lexicographically greatest word.
+
+\begin{lemma}\label{symlem}
+A greatest word passes the following tests. At row $i$, partition
+the remaining indices, including $i$, by class and by the sequence of
+entries in rows before $i$.
+\begin{enumerate}
+\item Inside every cell, the entries of row $i$ beyond the diagonal are
+nonincreasing in label. The cells are consecutive. In even order the
+first nonzero entry above the diagonal in any column is positive.
+In odd order the first label in the word is globally maximal.
+\item Let $k>i$ belong to the cell of $i$ at this stage.
+Place $k$ first in this cell. In even order allow a sign choice for $k$
+if its earlier entries are all zero. For each such choice make each
+available sign in the rest of the row give the larger label, then
+sort within each cell. This candidate row cannot exceed row $i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At the first stage the classes are consecutive. Two members of the same
+cell can be exchanged without changing any previous row. A label
+inversion would therefore improve the word. Sorting splits a cell into
+consecutive subcells, proving the claim by induction. In even order an
+all-zero prefix allows the corresponding sign change without changing
+any earlier row. In odd order a permutation can bring any edge to
+the first position. This proves part 1.
+
+In part 2 the new row can be realized by those same transformations.
+For any remaining vertex with zero prefix the sign change can be
+chosen independently. Exclude $k$ from its candidate cell and $i$ from
+the old one. The resulting cell lengths agree. If the rows differ,
+the first differing cell decides, at the largest label with unequal
+multiplicity. A positive excess for the candidate there would contradict
+maximality. The comparison is available once the edges at $k$ are
+specified. Omitting comparisons for the very last index merely leaves
+extra representatives.
+\end{proof}
+
+The generators apply necessary tests, with no requirement of uniqueness.
+In particular, counts of visited nodes can exceed the number of orbits.
+
+\section{Integral determinant bounds}\label{schur}
+
+Index rows from zero. After $k$ completed rows let $P$ be the leading
+$k$ by $k$ block, $S$ its Schur complement, and
+\[
+ d=\frac{\det P}{4^{k-1}},\qquad A=\frac d4 S.
+\]
+At $k=0$ use $d=4$ and $A=G$. Fill every unchosen off-diagonal
+entry with a placeholder $b$ in its residue class, either $0$ or $2$
+in even order and $-1$ in odd order. Write $p=A_{kk}$.
+Choosing $G_{kj}=b+4z_j$ replaces $A_{kj}$ by
+$x_j=A_{kj}+dz_j$.
+
+\begin{lemma}\label{schurlem}
+The next values are
+\begin{equation}\label{eq:schur}
+ d'=p,\qquad A'_{ij}=(pA_{ij}-x_ix_j)/d\qquad(i,j>k).
+\end{equation}
+They are integral. If a completion satisfies \eqref{eq:target} with
+$r\ge t$, then $p>0$, all $y_j=A'_{jj}>0$, and
+\begin{equation}\label{eq:test}
+ \prod_{j>k}y_j\ \ge\ t^2p^{\,n-k-2}\qquad(k\le n-2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A one-row Schur step gives \eqref{eq:schur}. To see integrality,
+the entry $A_{ij}$ is $4^{-k}$ times the determinant of $P$ bordered
+by row $i$ and column $j$. For $k>0$ subtract the first row from each
+other row and then the first column from each other column.
+The mixed differences are multiples of four since the residues are
+$n-2(\epsilon_i+\epsilon_j)$ modulo four for parity bits $\epsilon$.
+The differences in the leading row and column are even. Extract
+a factor of two from every other row and every other column.
+This also applies to placeholders and proves the divisibility.
+The leading minors satisfy the same assertion.
+
+Positive definiteness gives the strict inequalities. The enlarged
+leading block has determinant $4^kp$. Its remaining Schur complement
+is $4A'/p$. Taking determinants shows that
+$\det A'=r^2p^{n-k-2}$. Hadamard's inequality on the positive
+definite $A'$ now gives \eqref{eq:test}.
+\end{proof}
+
+For a partially chosen row, bound the left side of \eqref{eq:test}
+by the product of the chosen $y_j$ and the separate maxima for
+unassigned indices. The diagonals depend only on their own choice
+of $x_j$. Dropping order restrictions for these maxima can only
+increase the bound. In order 15 at $3\le k\le8$ the main program
+divides each factor by eight, rounding up on the left and down on
+the right, with $t^2$ a single factor. Both sides have $n-k-1$
+factors. This weakens the test. At $k=n-1$ the last pivot is $r^2$.
+Adjacent integer squares are checked explicitly. Each square that
+has no witness goes to the next test.
+
+\section{Excluding a sign factor}\label{factor}
+
+\begin{proposition}
+Put $D=\det G$ and $L=\operatorname{adj}G$. Form the graph on
+$x\in\{-1,1\}^n$ with $x_1=1$ and $x\T Lx=D$, where the subscripts
+here start at one. Join $x,y$ when $x\T Ly=0$. A sign factorization
+$G=HH\T$ exists if and only if this graph has an $n$-clique.
+\end{proposition}
+\begin{proof}
+Negate columns of a factor to make their first coordinates positive.
+Its columns form the required clique since $H\T G^{-1}H=I$.
+Conversely this identity for the columns of a clique makes $H$
+invertible, and inversion gives $HH\T=G$.
+\end{proof}
+The integer test checks $GL=DI$ and \eqref{eq:target}. It visits
+the $2^{n-1}$ possible columns in reflected Gray order, updating
+$x\T Lx$ by $2a(Lx)_j+a^2L_{jj}$ when $x$ changes by $ae_j$.
+For the clique search each possible least vertex is tried, retaining
+its later neighbors and stopping when there are too few.
+
+For a separate necessary test invert $G$ over $\mathbb F_{65537}$,
+which is possible by \eqref{eq:target} and $0<r<41000$.
+Normalize the last coordinate to $1$ and generate all subsets
+of the remaining positions at which the sign is negative.
+Use the quadratic and orthogonality tests with $G^{-1}$ in this
+field. A negative answer suffices since every integral factor would
+give a modular clique. The program discards vertices of degree below
+$n-1$ and partitions the remaining vertices greedily into independent
+classes. A $k$-clique must meet $k$ different classes. Branch on
+each possible vertex of its highest class and recurse on its
+neighbors in earlier classes. This covers every possibility.
+The modular program retained all 72 feasible control matrices,
+24 in each order.
+
+\section{Computation and cross-checks}
+
+The main search gives the following counts. A level is one magnitude
+$r$ and a residual record is a square node at a level with no positive
+witness. The last column counts levels of residual records.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Terminal nodes & Squares & Levels & Residual records & Levels\\
+\midrule
+12&763\,322&9\,460&97&167&24\\
+14&92\,286\,236&126\,562&614&2\,361&170\\
+15&1\,529\,659\,060&553\,299&1\,671&17\,110&681\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tests rejected every one of the $19\,638$ residual records.
+At $739$ the $16$ candidates yielded at most four eligible columns
+apiece. At $6739$ there was no square node. At $21278$ the $197$
+candidates yielded at most nine eligible columns apiece, with
+fifteen required. Hence the witnesses and the exclusions give
+Theorem~\ref{thm:main}.
+
+\paragraph{Alternative enumeration for order 15.}
+Use the same parity normalization. Within the first available
+prefix cell choose a vertex whose histogram of labels on \emph{all}
+incident edges is largest in reverse label order, comparing
+multiplicities from the highest label down. Break ties using the
+cellwise comparison of Lemma~\ref{symlem}, then order each cell
+by its new labels. This rule admits a representative by recursively
+making the indicated choice. Previous rows are untouched. The first
+vertex is incident with a largest label, so the bound by the first
+edge still holds. Requiring the choice only when the competing row
+has been filled retains this representative.
+
+Write $G=4X-J$ and $h=(n+1)/4$. The second implementation stores
+$B=dX-A$ on unprocessed indices, initially $J$. Its pivot is
+$p=hd-B_{kk}$. For the chosen entry $X_{kj}=z_j$ put
+$v_j=dz_j-B_{kj}$. Direct substitution in \eqref{eq:schur} gives
+\[
+ B'_{ij}=(pB_{ij}+v_iv_j)/d.
+\]
+This search rounds at scale four, tests residues modulo $4096$
+before binary integer square root, and partitions the work by the
+index of the second completed row. It visited $1\,515\,579\,131$
+terminal nodes, with $548\,703$ squares at the same $1671$ levels.
+Both tests excluded all $17\,000$ residual records. Matching the
+two lists up to simultaneous row and column permutation gives
+the same $5912$ classes. At the first gap the $197$ and $194$
+records represent the same $56$ classes. Each match was checked
+entry by entry. Both generators also recover the known high end
+of $S_{11}$ \cite[Table~2]{orrick}. The two implementations share
+the Schur bound and the parity reduction.
+
+\paragraph{Arithmetic bounds.}
+With $C_0=4$ and $C_{s+1}=\lceil nC_s/4\rceil$, Hadamard gives
+$d\le C_k$ and $p\le C_{k+1}$. For a remaining pair the projection term
+in the Schur complement has absolute value at most $n$ by
+Cauchy--Schwarz in the inner product induced by $P^{-1}$ and positivity
+of the two diagonal complements. Thus $|A_{ij}|\le 2C_{k+1}$, including
+placeholders, and $|B_{ij}|\le (n+1)d/4\le 2C_{k+1}$. Either update
+numerator has magnitude at most $6C_{k+1}^2<2^{63}$ for $k\le n-2$.
+In the product test, bounding each $y_j$ by $C_{k+2}$ gives at most
+81, 118 and 116 bits in the main runs and 123 bits in the alternative
+run with the specified rounding. The programs use 128-bit products.
+
+Fraction-free inversion uses 128-bit intermediates and checks
+stored quotients against $2^{60}$. Positive definiteness of the
+adjugate and the diagonal minor bound give $|L_{ij}|\le n^{n-1}$.
+This bounds quadratic forms and entries of $GL$ by $n^{n+1}$
+and the Gray update by $4(n^n+n^{n-1})$, within signed 64-bit range.
+
+\paragraph{Reproduction and disclosure.}
+The \href{https://github.com/infinityscroll/determinant-spectra/releases/tag/v1.0.0}{companion archive}
+contains the exact witnesses, ordered residuals and all source code.
+Use \bb{sh audit.sh} to check the recorded data. Use
+\bb{sh replay.sh 12 14 15} and \bb{sh alternative/repeat.sh full}
+to regenerate the searches. A transcript alone cannot establish
+exhaustiveness. The argument, search programs, checks, literature
+review and text were developed with AI assistance. This preprint
+has not undergone external peer review.
+
+{\small
+\begin{thebibliography}{6}\setlength\itemsep{1pt}
+\bibitem{booz} R. P. Brent, W. P. Orrick, J. Osborn and P. Zimmermann,
+\href{https://arxiv.org/abs/1112.4160}{Maximal determinants and saturated
+D-optimal designs of orders 19 and 37}, arXiv:1112.4160, 2011.
+\bibitem{orrick} W. P. Orrick,
+\href{https://arxiv.org/abs/math/0401179}{The maximal $\{-1,1\}$-determinant
+of order 15}, arXiv:math/0401179, 2004.
+\bibitem{ziv} M. \v Zivkovi\'c,
+\href{https://arxiv.org/abs/math/0511636}{Classification of small $(0,1)$
+matrices}, arXiv:math/0511636, 2005.
+\bibitem{gaps} OEIS Foundation, \href{https://oeis.org/A013588}{A013588},
+first missing positive determinant of a binary matrix.
+\bibitem{counts} OEIS Foundation, \href{https://oeis.org/A089472}{A089472},
+number of distinct signed determinants of a binary matrix.
+\end{thebibliography}}
+
+\clearpage
+\appendix
+\section{Complete lists of magnitudes}\label{app}
+An interval $a$--$b$ contains each integer from $a$ to $b$ inclusive.
+Numbers are printed without thousands separators.
+Each list was regenerated from the positive witnesses with zero
+adjoined. The three files \bb{binary11.txt}, \bb{binary13.txt} and
+\bb{binary14.txt} give the corresponding machine-readable lists.
+\begingroup
+\raggedright
+\setlength{\baselineskip}{15pt}
+\input{intervals}\par
+\endgroup
+\end{document}

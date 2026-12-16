@@ -1,0 +1,12 @@
+n=12 binary order 11, positive 811, first gap 739, maximum 1458
+  visited 763,322 terminal nodes, 9,460 squares over 97 values
+  excluded 167 unresolved squares over 24 values, 16 at first gap
+  positive tail 73 values
+n=14 binary order 13, positive 7182, first gap 6739, maximum 9477
+  visited 92,286,236 terminal nodes, 126,562 squares over 614 values
+  excluded 2,361 unresolved squares over 170 values, 0 at first gap
+  positive tail 444 values
+n=15 binary order 14, positive 22267, first gap 21278, maximum 25515
+  visited 1,529,659,060 terminal nodes, 553,299 squares over 1671 values
+  excluded 17,110 unresolved squares over 681 values, 197 at first gap
+  positive tail 990 values

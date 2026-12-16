@@ -1,0 +1,16 @@
+order 12 caps [708588, 2125764] bound product bits 81 update abs <= 3012581722464 recovery abs <= 106993205379072
+order 12 positive values checked 811 signed lower bound incl. zero 1623 first missing 739 maximum 1458
+order 14 caps [47451443, 166080051] bound product bits 118 update abs <= 13509836656693494 recovery abs <= 155568095557812224
+order 14 positive values checked 7182 signed lower bound incl. zero 14365 first missing 6739 maximum 9477
+order 15 caps [441718369, 1656443884] bound product bits 116 update abs <= 1170690705072120966 recovery abs <= 6568408355712890625
+order 15 positive values checked 22267 signed lower bound incl. zero 44535 first missing 21278 maximum 25515
+order 10 verified normalized high spectrum [104, 105, 108, 110, 112, 116, 117, 120, 125, 128, 144]
+tested 110 at 12 values. clique calls 1116
+order 11 verified normalized high spectrum [270, 271, 272, 273, 274, 275, 276, 278, 279, 280, 282, 283, 284, 285, 286, 288, 291, 294, 295, 296, 297, 304, 312, 315, 320]
+tested 346 at 28 values. clique calls 3814
+order 12, grams 24, levels 24, fewer than n columns 0, maximum modular columns 53, coloring calls 288, modular cliques 24
+order 14, grams 24, levels 24, fewer than n columns 0, maximum modular columns 72, coloring calls 336, modular cliques 24
+order 15, grams 24, levels 24, fewer than n columns 0, maximum modular columns 86, coloring calls 360, modular cliques 24
+order 12, grams 167, levels 24, fewer than n columns 156, maximum modular columns 768, coloring calls 131, modular cliques 0
+order 14, grams 2361, levels 170, fewer than n columns 2017, maximum modular columns 938, coloring calls 3126, modular cliques 0
+order 15, grams 17110, levels 681, fewer than n columns 15912, maximum modular columns 815, coloring calls 1369, modular cliques 0
